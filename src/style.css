@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Cores: claro por padrão, escuro conforme o sistema do aparelho */
+:root {
+  --bg: #eceae4;
+  --surf: #ffffff;
+  --ink: #1d2127;
+  --mut: #68707a;
+  --line: #d6d3cb;
+  --acc: #e8a200;
+  --accink: #1d2127;
+  --ok: #1f7a4d;
+  --okbg: #dff1e6;
+  --dan: #b3302a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181c;
+    --surf: #1f2429;
+    --ink: #eceae4;
+    --mut: #9aa2ab;
+    --line: #343b42;
+    --okbg: #17352a;
+    --ok: #5fd09a;
+    --dan: #ef7b73;
+  }
+}
+
+/* Expõe as cores e fontes como utilitários: bg-bg, text-ink, border-line, font-display... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surf: var(--surf);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-accink: var(--accink);
+  --color-ok: var(--ok);
+  --color-okbg: var(--okbg);
+  --color-dan: var(--dan);
+  --color-hov: color-mix(in srgb, var(--bg) 45%, var(--surf));
+  --font-sans: Barlow, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", sans-serif;
+}
+
+@layer base {
+  html {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+  /* cobre a área do relógio/bateria no celular */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--surf);
+    z-index: 10;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply cursor-pointer rounded-[5px] border border-line bg-surf px-3 py-2 text-ink transition-colors duration-150 hover:border-mut focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-acc active:opacity-65;
+  }
+  .btn-sm { @apply px-[9px] py-0.5; }
+  .btn-pri { @apply border-acc bg-acc font-semibold text-accink hover:brightness-105; }
+  .btn-dng { @apply text-dan hover:border-dan; }
+  .btn-ico {
+    @apply cursor-pointer border-0 bg-transparent px-2 py-1 text-lg text-dan transition-opacity hover:opacity-60 active:opacity-40;
+  }
+
+  .field {
+    @apply min-w-0 rounded-[5px] border border-line bg-bg p-[9px] text-ink focus:outline-2 focus:outline-offset-1 focus:outline-acc;
+  }
+
+  .chip { @apply rounded-full px-3 py-[5px] text-sm hover:bg-bg; }
+  .chip.on { @apply border-ink bg-ink text-bg hover:bg-ink; }
+
+  .nav-btn {
+    @apply shrink-0 rounded-full px-3.5 py-1.5 text-sm hover:bg-bg;
+    & b { @apply ml-1.5 font-semibold text-mut; }
+  }
+
+  .secao {
+    @apply mt-[18px];
+    scroll-margin-top: calc(58px + env(safe-area-inset-top, 0px));
+  }
+  .secao-titulo {
+    @apply flex justify-between border-b-2 border-ink py-1.5 font-display text-xl font-bold tracking-[.5px];
+    & span { @apply font-semibold text-mut; }
+  }
+
+  .item {
+    @apply grid grid-cols-[auto_1fr_auto_auto] items-center gap-2.5 border border-t-0 border-line bg-surf p-2.5 transition-colors duration-150 hover:bg-hov max-[620px]:grid-cols-[auto_1fr_auto];
+  }
+  .item.done { @apply bg-okbg hover:bg-okbg; }
+  .item.done .nm { @apply text-mut line-through; }
+
+  .crow {
+    @apply flex flex-wrap items-center gap-2 border border-t-0 border-line bg-surf p-2.5 transition-colors duration-150 hover:bg-hov;
+  }
+
+  .caixa { @apply mt-[22px] rounded-md border border-line bg-surf p-3; }
+}

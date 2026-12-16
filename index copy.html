@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lista de compras – Autopeças</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-bg font-sans leading-[1.4] text-ink">
+
+  <!-- Barra fixa com as categorias que estão na lista -->
+  <nav id="nav" class="sticky top-[env(safe-area-inset-top,0px)] z-20 border-b border-line bg-surf" aria-label="Categorias da lista" hidden>
+    <div id="navIn" class="mx-auto flex max-w-[860px] gap-1.5 overflow-x-auto px-4 py-2 whitespace-nowrap"></div>
+  </nav>
+
+  <!-- Página: lista de compras -->
+  <main id="vLista" class="mx-auto max-w-[860px] p-4">
+    <h1 class="mt-2 mb-0.5 font-display text-3xl leading-none font-bold tracking-wide">Lista de compras do estoque</h1>
+    <p class="mb-3.5 text-mut">Anote o que falta, escolha o fornecedor e marque quando for ao carrinho.</p>
+
+    <div class="mt-1.5 mb-1 h-2.5 overflow-hidden rounded-md bg-line"><i id="bar" class="block h-full w-0 bg-acc transition-[width] duration-300"></i></div>
+    <div class="flex justify-between text-sm text-mut"><span id="stat1"></span><span id="stat2"></span></div>
+
+    <div class="mt-3 flex flex-wrap items-end gap-3.5 rounded-md border border-line bg-surf px-3 py-2.5">
+      <div class="flex flex-col gap-1">
+        <label for="conf" class="text-[13px] text-mut">Vendas conferidas até</label>
+        <input id="conf" type="date" class="field">
+      </div>
+      <button id="hoje" class="btn">Hoje</button>
+      <span id="confInfo" class="pb-2 text-[13px] text-mut"></span>
+    </div>
+
+    <div class="my-3.5 flex flex-col gap-2 rounded-md border border-l-[6px] border-line border-l-acc bg-surf p-3">
+      <input id="produto" name="produto-estoque" autocomplete="off" class="field w-full" placeholder="Peça ou produto (ex.: Pastilha de freio dianteira)" aria-label="Peça ou produto">
+      <div class="grid grid-cols-[1fr_1fr_80px] gap-2">
+        <select id="cat" class="field w-full" aria-label="Categoria"></select>
+        <select id="forn" class="field w-full" aria-label="Fornecedor"></select>
+        <input id="qtd" type="number" min="1" value="1" class="field w-full" aria-label="Quantidade">
+      </div>
+      <input id="obs" autocomplete="off" class="field w-full" placeholder="Observação (código, aplicação, marca…) – opcional" aria-label="Observação">
+      <button id="addBtn" class="btn btn-pri">Adicionar à lista</button>
+    </div>
+
+    <div class="my-2.5 flex flex-wrap gap-2">
+      <select id="fCat" class="field flex-[1_1_140px]" aria-label="Filtrar categoria"></select>
+      <select id="fForn" class="field flex-[1_1_140px]" aria-label="Filtrar fornecedor"></select>
+      <div id="chips" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <div id="lista"></div>
+    <div id="resumo"></div>
+
+    <div class="mt-4 flex flex-wrap gap-2">
+      <button id="limpaOk" class="btn">Remover itens no carrinho</button>
+      <button id="gerir" class="btn">Gerenciar categorias e fornecedores</button>
+      <button id="copiar" class="btn">Copiar lista por fornecedor</button>
+    </div>
+    <div id="msg" class="mt-2 text-[13px] text-mut"></div>
+  </main>
+
+  <!-- Página: categorias e fornecedores (#cadastros) -->
+  <main id="vCad" class="mx-auto max-w-[860px] p-4" hidden>
+    <button id="voltar" class="btn">← Voltar para a lista</button>
+    <h1 class="mt-2 mb-0.5 font-display text-3xl leading-none font-bold tracking-wide">Categorias e fornecedores</h1>
+    <p class="mb-3.5 text-mut">Adicione, renomeie ou exclua. Ao renomear, os itens da lista passam para o novo nome.</p>
+    <div id="cadMsg" class="text-[13px] text-mut" role="status"></div>
+    <div id="cadBody"></div>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
