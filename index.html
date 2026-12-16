@@ -52,6 +52,7 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--surf);border
 .forn h3{margin:0 0 6px;font:700 18px 'Barlow Condensed',sans-serif}
 .forn div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:9px;font:13px/1.4 monospace;resize:vertical}
 .crow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surf);border:1px solid var(--line);border-top:0;padding:10px}
 .crow .nm{flex:1 1 140px}
 .crow input{flex:1 1 140px;width:auto}
@@ -115,8 +116,15 @@ button:active{opacity:.65}
     <button id="limpaOk">Remover itens no carrinho</button>
     <button id="gerir">Gerenciar categorias e fornecedores</button>
     <button id="copiar">Copiar lista por fornecedor</button>
+    <button id="backup">Backup dos dados</button>
   </div>
   <div id="msg" class="meta" style="margin-top:8px"></div>
+  <div id="bk" class="forn" hidden>
+    <h3>Backup dos dados</h3>
+    <p class="meta">Para levar a lista para outro endereço ou aparelho: clique em Gerar e copiar, abra o novo endereço, cole o texto aqui e clique em Importar.</p>
+    <textarea id="bkTxt" rows="6" aria-label="Dados do backup" placeholder="Os dados aparecem aqui. Para importar, cole o texto aqui."></textarea>
+    <div class="foot"><button id="bkGera" class="pri">Gerar e copiar</button><button id="bkImp">Importar (substitui a lista atual)</button></div>
+  </div>
 </div>
 
 <div class="wrap" id="vCad" hidden>
@@ -227,6 +235,26 @@ $('copiar').onclick=()=>{
 };
 $('conf').onchange=()=>{S.conferido=$('conf').value;save();showDates()};
 $('hoje').onclick=()=>{const d=new Date();S.conferido=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);save();showDates()};
+
+$('backup').onclick=()=>{$('bk').hidden=!$('bk').hidden};
+$('bkGera').onclick=()=>{
+  const t=JSON.stringify({cats:S.cats,forns:S.forns,itens:S.itens,conferido:S.conferido||''});
+  $('bkTxt').value=t;$('bkTxt').focus();$('bkTxt').select();
+  const falha=()=>{$('msg').textContent='Selecione o texto da caixa e copie (Ctrl+C).'};
+  try{navigator.clipboard.writeText(t).then(()=>{$('msg').textContent='Dados copiados. Cole no novo endereço e clique em Importar.'},falha)}catch(e){falha()}
+};
+$('bkImp').onclick=()=>{
+  let d;
+  try{d=JSON.parse($('bkTxt').value)}catch(e){}
+  if(!d||!Array.isArray(d.itens)||!Array.isArray(d.cats)||!Array.isArray(d.forns)){$('msg').textContent='Texto inválido. Cole aqui o backup gerado em Gerar e copiar.';return}
+  const b=$('bkImp'),rot='Importar (substitui a lista atual)';
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmar: substituir pela lista com '+d.itens.length+' item(ns)';setTimeout(()=>{delete b.dataset.c;b.textContent=rot},5000);return}
+  delete b.dataset.c;b.textContent=rot;
+  S.cats=d.cats;S.forns=d.forns;S.itens=d.itens;S.conferido=d.conferido||'';
+  if(!S.forns.includes(SEM))S.forns.unshift(SEM);
+  if(!S.cats.includes(SEMCAT))S.cats.push(SEMCAT);
+  $('bkTxt').value='';fillSelects();render();$('msg').textContent='Dados importados.';
+};
 
 /* ---------- Página de categorias e fornecedores ---------- */
 const TIPOS={
