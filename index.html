@@ -1,301 +1,73 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<title>Lista de compras – Autopeças</title>
-<meta name="claude:search" content="Lista de compras para reposição de estoque de uma loja de autopeças. Cadastre peças por categoria, escolha o fornecedor, defina quantidade e marque o que já foi para o carrinho. Tem uma página separada para adicionar, renomear e excluir categorias e fornecedores. Visual de oficina.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eceae4;--surf:#fff;--ink:#1d2127;--mut:#68707a;--line:#d6d3cb;--acc:#e8a200;--accink:#1d2127;--ok:#1f7a4d;--okbg:#dff1e6;--dan:#b3302a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181c;--surf:#1f2429;--ink:#eceae4;--mut:#9aa2ab;--line:#343b42;--okbg:#17352a;--ok:#5fd09a;--dan:#ef7b73}}
-:root[data-theme="dark"]{--bg:#15181c;--surf:#1f2429;--ink:#eceae4;--mut:#9aa2ab;--line:#343b42;--okbg:#17352a;--ok:#5fd09a;--dan:#ef7b73}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:16px}
-h1{font:700 30px/1 'Barlow Condensed',sans-serif;margin:8px 0 2px;letter-spacing:.5px}
-.sub{color:var(--mut);margin:0 0 14px}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 4px}
-.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-.stat{font-size:14px;color:var(--mut);display:flex;justify-content:space-between}
-.datas{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:12px 0 0;background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:10px 12px}.datas>div{display:flex;flex-direction:column;gap:3px}.datas input{width:auto}.datas label{font-size:13px;color:var(--mut)}
-.add{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:6px;padding:12px;margin:14px 0;display:grid;grid-template-columns:2fr 1fr;gap:8px}
-.add .full{grid-column:1/-1}
-.row2{display:grid;grid-template-columns:1fr 1fr 80px;gap:8px;grid-column:1/-1}
-input,select,button{font:inherit;color:var(--ink)}
-input,select{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:9px;width:100%;min-width:0}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-button{cursor:pointer;border:1px solid var(--line);background:var(--surf);border-radius:5px;padding:8px 12px}
-.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
-.dng{color:var(--dan)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.tools select{width:auto;flex:1 1 140px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border-radius:20px;padding:5px 12px;font-size:14px}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cat{margin:18px 0 0}
-.cat h2{font:700 20px 'Barlow Condensed',sans-serif;margin:0;padding:6px 0;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;letter-spacing:.5px}
-.cat h2 span{color:var(--mut);font-weight:600}
-.item{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;background:var(--surf);border:1px solid var(--line);border-top:0;padding:10px}
-.item.done{background:var(--okbg)}
-.item.done .nm{text-decoration:line-through;color:var(--mut)}
-.item input[type=checkbox]{width:24px;height:24px;accent-color:var(--ok)}
-.nm{font-weight:600}
-.meta{font-size:13px;color:var(--mut)}
-.item select{width:150px;padding:6px;font-size:14px}
-.qty{display:flex;align-items:center;gap:4px}
-.qty button{padding:2px 9px}
-.qty b{min-width:24px;text-align:center}
-.del{color:var(--dan);border:0;background:none;font-size:18px}
-.empty{text-align:center;color:var(--mut);padding:40px 10px}
-.forn{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:22px}
-.forn h3{margin:0 0 6px;font:700 18px 'Barlow Condensed',sans-serif}
-.forn div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.crow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surf);border:1px solid var(--line);border-top:0;padding:10px}
-.crow .nm{flex:1 1 140px}
-.crow input{flex:1 1 140px;width:auto}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surf);border-bottom:1px solid var(--line)}
-.nav div{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
-.nav button{border-radius:20px;padding:6px 14px;font-size:14px;flex:none}
-.nav b{color:var(--mut);font-weight:600;margin-left:6px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surf);z-index:10}
-.cat{scroll-margin-top:calc(58px + env(safe-area-inset-top,0px))}
-button,.item,.crow{transition:background .15s,border-color .15s,opacity .15s}
-input[type=checkbox]{cursor:pointer}
-button:active{opacity:.65}
-@media(hover:hover){
-  button:hover{border-color:var(--mut)}
-  .pri:hover{filter:brightness(1.05)}
-  .chip:hover,.nav button:hover{background:var(--bg)}
-  .chip.on:hover{background:var(--ink)}
-  .dng:hover{border-color:var(--dan)}
-  .del:hover{opacity:.6}
-  .item:not(.done):hover,.crow:hover{background:color-mix(in srgb,var(--bg) 45%,var(--surf))}
-}
-.del:active{opacity:.4}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:620px){.add{grid-template-columns:1fr}.item{grid-template-columns:auto 1fr auto}.item .fsel{grid-column:2/-1}.item select{width:100%}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lista de compras – Autopeças</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
-<nav class="nav" id="nav" aria-label="Categorias da lista" hidden><div id="navIn"></div></nav>
-<div class="wrap" id="vLista">
-  <h1>Lista de compras do estoque</h1>
-  <p class="sub">Anote o que falta, escolha o fornecedor e marque quando for ao carrinho.</p>
-  <div class="bar"><i id="bar"></i></div>
-  <div class="stat"><span id="stat1"></span><span id="stat2"></span></div>
-  <div class="datas">
-    <div><label for="conf">Vendas conferidas até</label><input type="date" id="conf"></div>
-    <div><button id="hoje">Hoje</button></div>
-    <div><span class="meta" id="confInfo"></span></div>
-  </div>
+<body class="bg-bg font-sans leading-[1.4] text-ink">
 
-  <div class="add">
-    <input id="produto" name="produto-estoque" autocomplete="off" class="full" placeholder="Peça ou produto (ex.: Pastilha de freio dianteira)" aria-label="Peça ou produto">
-    <div class="row2">
-      <select id="cat" aria-label="Categoria"></select>
-      <select id="forn" aria-label="Fornecedor"></select>
-      <input id="qtd" type="number" min="1" value="1" aria-label="Quantidade">
+  <!-- Barra fixa com as categorias que estão na lista -->
+  <nav id="nav" class="sticky top-[env(safe-area-inset-top,0px)] z-20 border-b border-line bg-surf" aria-label="Categorias da lista" hidden>
+    <div id="navIn" class="mx-auto flex max-w-[860px] gap-1.5 overflow-x-auto px-4 py-2 whitespace-nowrap"></div>
+  </nav>
+
+  <!-- Página: lista de compras -->
+  <main id="vLista" class="mx-auto max-w-[860px] p-4">
+    <h1 class="mt-2 mb-0.5 font-display text-3xl leading-none font-bold tracking-wide">Lista de compras do estoque</h1>
+    <p class="mb-3.5 text-mut">Anote o que falta, escolha o fornecedor e marque quando for ao carrinho.</p>
+
+    <div class="mt-1.5 mb-1 h-2.5 overflow-hidden rounded-md bg-line"><i id="bar" class="block h-full w-0 bg-acc transition-[width] duration-300"></i></div>
+    <div class="flex justify-between text-sm text-mut"><span id="stat1"></span><span id="stat2"></span></div>
+
+    <div class="mt-3 flex flex-wrap items-end gap-3.5 rounded-md border border-line bg-surf px-3 py-2.5">
+      <div class="flex flex-col gap-1">
+        <label for="conf" class="text-[13px] text-mut">Vendas conferidas até</label>
+        <input id="conf" type="date" class="field">
+      </div>
+      <button id="hoje" class="btn">Hoje</button>
+      <span id="confInfo" class="pb-2 text-[13px] text-mut"></span>
     </div>
-    <input id="obs" class="full" autocomplete="off" placeholder="Observação (código, aplicação, marca…) – opcional" aria-label="Observação">
-    <button class="pri full" id="addBtn">Adicionar à lista</button>
-  </div>
 
-  <div class="tools">
-    <select id="fCat" aria-label="Filtrar categoria"></select>
-    <select id="fForn" aria-label="Filtrar fornecedor"></select>
-    <div class="chips" id="chips"></div>
-  </div>
+    <div class="my-3.5 flex flex-col gap-2 rounded-md border border-l-[6px] border-line border-l-acc bg-surf p-3">
+      <input id="produto" name="produto-estoque" autocomplete="off" class="field w-full" placeholder="Peça ou produto (ex.: Pastilha de freio dianteira)" aria-label="Peça ou produto">
+      <div class="grid grid-cols-[1fr_1fr_80px] gap-2">
+        <select id="cat" class="field w-full" aria-label="Categoria"></select>
+        <select id="forn" class="field w-full" aria-label="Fornecedor"></select>
+        <input id="qtd" type="number" min="1" value="1" class="field w-full" aria-label="Quantidade">
+      </div>
+      <input id="obs" autocomplete="off" class="field w-full" placeholder="Observação (código, aplicação, marca…) – opcional" aria-label="Observação">
+      <button id="addBtn" class="btn btn-pri">Adicionar à lista</button>
+    </div>
 
-  <div id="lista"></div>
-  <div id="resumo"></div>
+    <div class="my-2.5 flex flex-wrap gap-2">
+      <select id="fCat" class="field flex-[1_1_140px]" aria-label="Filtrar categoria"></select>
+      <select id="fForn" class="field flex-[1_1_140px]" aria-label="Filtrar fornecedor"></select>
+      <div id="chips" class="flex flex-wrap gap-1.5"></div>
+    </div>
 
-  <div class="foot">
-    <button id="limpaOk">Remover itens no carrinho</button>
-    <button id="gerir">Gerenciar categorias e fornecedores</button>
-    <button id="copiar">Copiar lista por fornecedor</button>
-  </div>
-  <div id="msg" class="meta" style="margin-top:8px"></div>
-</div>
+    <div id="lista"></div>
+    <div id="resumo"></div>
 
-<div class="wrap" id="vCad" hidden>
-  <button id="voltar">← Voltar para a lista</button>
-  <h1>Categorias e fornecedores</h1>
-  <p class="sub">Adicione, renomeie ou exclua. Ao renomear, os itens da lista passam para o novo nome.</p>
-  <div id="cadMsg" class="meta" role="status"></div>
-  <div id="cadBody"></div>
-</div>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <button id="limpaOk" class="btn">Remover itens no carrinho</button>
+      <button id="gerir" class="btn">Gerenciar categorias e fornecedores</button>
+      <button id="copiar" class="btn">Copiar lista por fornecedor</button>
+    </div>
+    <div id="msg" class="mt-2 text-[13px] text-mut"></div>
+  </main>
 
-<script>
-const KEY='autopecas-lista-v1',SEM='Sem fornecedor',SEMCAT='Sem categoria';
-let S={cats:['Freios','Suspensão','Motor','Elétrica','Filtros','Lubrificantes','Iluminação','Acessórios'],forns:['Sem fornecedor','Fornecedor A','Fornecedor B'],itens:[],status:'todos'};
-try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&p.itens)S=Object.assign(S,p)}}catch(e){}
-S.status='todos';
-if(!S.forns.includes(SEM))S.forns.unshift(SEM);
-if(!S.cats.includes(SEMCAT))S.cats.push(SEMCAT);
-const $=id=>document.getElementById(id);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const opts=(arr,sel,todos)=>(todos?`<option value="">${todos}</option>`:'')+arr.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('');
+  <!-- Página: categorias e fornecedores (#cadastros) -->
+  <main id="vCad" class="mx-auto max-w-[860px] p-4" hidden>
+    <button id="voltar" class="btn">← Voltar para a lista</button>
+    <h1 class="mt-2 mb-0.5 font-display text-3xl leading-none font-bold tracking-wide">Categorias e fornecedores</h1>
+    <p class="mb-3.5 text-mut">Adicione, renomeie ou exclua. Ao renomear, os itens da lista passam para o novo nome.</p>
+    <div id="cadMsg" class="text-[13px] text-mut" role="status"></div>
+    <div id="cadBody"></div>
+  </main>
 
-function fillSelects(){
-  const c=$('cat').value,f=$('forn').value,fc=$('fCat').value,ff=$('fForn').value;
-  $('cat').innerHTML=opts(S.cats,c);
-  $('forn').innerHTML=opts(S.forns,f);
-  $('fCat').innerHTML=opts(S.cats,fc,'Todas as categorias');
-  $('fForn').innerHTML=opts(S.forns,ff,'Todos os fornecedores');
-}
-function showDates(){
-  $('conf').value=S.conferido||'';
-  let t='';
-  if(S.conferido){
-    const a=new Date();a.setHours(0,0,0,0);
-    const n=Math.round((a-new Date(S.conferido+'T00:00:00'))/864e5);
-    t=n===0?'conferido hoje':n===1?'conferido ontem':n>1?'conferido há '+n+' dias':'';
-  }
-  $('confInfo').textContent=t;
-}
-function render(){
-  const fc=$('fCat').value,ff=$('fForn').value;
-  const tot=S.itens.length,ok=S.itens.filter(i=>i.ok).length;
-  $('bar').style.width=tot?ok/tot*100+'%':'0';
-  $('stat1').textContent=`${ok} de ${tot} no carrinho`;
-  $('stat2').textContent=`${tot-ok} faltando comprar`;
-  $('chips').innerHTML=[['todos','Todos'],['falta','Falta comprar'],['carrinho','No carrinho']].map(([k,l])=>`<button class="chip ${S.status===k?'on':''}" data-st="${k}">${l}</button>`).join('');
-  let h='';
-  const lista=S.itens.filter(i=>(!fc||i.cat===fc)&&(!ff||i.forn===ff)&&(S.status==='todos'||(S.status==='carrinho')===i.ok));
-  const nav=[];
-  S.cats.forEach((cat,ci)=>{
-    const its=lista.filter(i=>i.cat===cat);if(!its.length)return;
-    nav.push(`<button data-go="c-${ci}">${esc(cat)}<b>${its.length}</b></button>`);
-    h+=`<section class="cat" id="c-${ci}"><h2>${esc(cat)}<span>${its.filter(i=>i.ok).length}/${its.length}</span></h2>`+its.map(i=>`
-    <div class="item ${i.ok?'done':''}">
-      <input type="checkbox" data-id="${i.id}" ${i.ok?'checked':''} aria-label="No carrinho: ${esc(i.nome)}">
-      <div><div class="nm">${esc(i.nome)}</div>${i.obs?`<div class="meta">${esc(i.obs)}</div>`:''}</div>
-      <div class="qty"><button data-m="${i.id}" aria-label="Diminuir">−</button><b>${i.qtd}</b><button data-p="${i.id}" aria-label="Aumentar">+</button></div>
-      <button class="del" data-d="${i.id}" aria-label="Excluir ${esc(i.nome)}">✕</button>
-      <div class="fsel" style="grid-column:2/4"><select data-f="${i.id}" aria-label="Fornecedor">${opts(S.forns,i.forn)}</select></div>
-    </div>`).join('')+'</section>';
-  });
-  $('lista').innerHTML=h||'<div class="empty">Nada por aqui. Adicione a primeira peça acima.</div>';
-  $('navIn').innerHTML=nav.join('');$('nav').hidden=!nav.length;
-  const falta=S.itens.filter(i=>!i.ok),g={};
-  falta.forEach(i=>{(g[i.forn]=g[i.forn]||[]).push(i)});
-  const ks=Object.keys(g);
-  $('resumo').innerHTML=ks.length?`<div class="forn"><h3>Falta comprar, por fornecedor</h3>${ks.map(k=>`<div><span>${esc(k)}</span><b>${g[k].length} ${g[k].length>1?'itens':'item'} · ${g[k].reduce((a,i)=>a+i.qtd,0)} un.</b></div>`).join('')}</div>`:'';
-  save();
-  showDates();
-}
-$('addBtn').onclick=()=>{
-  const nome=$('produto').value.trim();
-  if(!nome){$('produto').focus();$('msg').textContent='Digite o nome da peça para adicionar.';return}
-  S.itens.push({id:Date.now()+Math.random(),nome,cat:$('cat').value,forn:$('forn').value,qtd:Math.max(1,parseInt($('qtd').value)||1),obs:$('obs').value.trim(),ok:false});
-  $('produto').value='';$('obs').value='';$('qtd').value=1;$('msg').textContent='Peça adicionada.';$('produto').focus();render();
-};
-$('produto').addEventListener('keydown',e=>{if(e.key==='Enter')$('addBtn').click()});
-const find=id=>S.itens.find(i=>String(i.id)===id);
-$('lista').addEventListener('click',e=>{
-  const t=e.target;let i;
-  if(i=t.dataset.m&&find(t.dataset.m)){i.qtd=Math.max(1,i.qtd-1)}
-  else if(i=t.dataset.p&&find(t.dataset.p)){i.qtd++}
-  else if(t.dataset.d){S.itens=S.itens.filter(x=>String(x.id)!==t.dataset.d)}
-  else return;
-  render();
-});
-$('lista').addEventListener('change',e=>{
-  const t=e.target;
-  if(t.dataset.id){find(t.dataset.id).ok=t.checked}
-  else if(t.dataset.f){find(t.dataset.f).forn=t.value}
-  render();
-});
-$('navIn').addEventListener('click',e=>{const b=e.target.closest('button');const t=b&&document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-$('chips').onclick=e=>{if(e.target.dataset.st){S.status=e.target.dataset.st;render()}};
-$('fCat').onchange=$('fForn').onchange=render;
-$('limpaOk').onclick=()=>{
-  const n=S.itens.filter(i=>i.ok).length;
-  if(!n){$('msg').textContent='Nenhum item marcado no carrinho.';return}
-  if(!$('limpaOk').dataset.c){$('limpaOk').dataset.c=1;$('limpaOk').textContent=`Confirmar: remover ${n} item(ns)`;setTimeout(()=>{delete $('limpaOk').dataset.c;$('limpaOk').textContent='Remover itens no carrinho'},4000);return}
-  S.itens=S.itens.filter(i=>!i.ok);delete $('limpaOk').dataset.c;$('limpaOk').textContent='Remover itens no carrinho';$('msg').textContent='Itens do carrinho removidos.';render();
-};
-$('copiar').onclick=()=>{
-  const falta=S.itens.filter(i=>!i.ok),g={};
-  falta.forEach(i=>{(g[i.forn]=g[i.forn]||[]).push(i)});
-  const txt=Object.keys(g).map(k=>k+':\n'+g[k].map(i=>`- ${i.qtd}x ${i.nome}${i.obs?' ('+i.obs+')':''}`).join('\n')).join('\n\n');
-  if(!txt){$('msg').textContent='Não há itens faltando comprar.';return}
-  try{navigator.clipboard.writeText(txt).then(()=>$('msg').textContent='Lista copiada. Cole no WhatsApp ou e-mail do fornecedor.',()=>$('msg').textContent='Não foi possível copiar automaticamente.')}catch(e){$('msg').textContent='Não foi possível copiar automaticamente.'}
-};
-$('conf').onchange=()=>{S.conferido=$('conf').value;save();showDates()};
-$('hoje').onclick=()=>{const d=new Date();S.conferido=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);save();showDates()};
-
-/* ---------- Página de categorias e fornecedores ---------- */
-const TIPOS={
-  cats:{t:'Categorias',campo:'cat',fb:SEMCAT,ph:'Nova categoria'},
-  forns:{t:'Fornecedores',campo:'forn',fb:SEM,ph:'Novo fornecedor'}
-};
-let edit=null,pend=null;
-const msgCad=t=>{$('cadMsg').textContent=t};
-const igual=(a,b)=>a.toLowerCase()===b.toLowerCase();
-function renderCad(){
-  $('cadBody').innerHTML=Object.entries(TIPOS).map(([k,T])=>`
-  <section class="cat"><h2>${T.t}<span>${S[k].length}</span></h2>
-  <div class="crow"><input id="n-${k}" placeholder="${T.ph}" autocomplete="off" aria-label="${T.ph}"><button class="pri" data-add="${k}">Adicionar</button></div>
-  ${S[k].map(v=>{
-    const n=S.itens.filter(i=>i[T.campo]===v).length;
-    const info=`<span class="meta">${n} ${n===1?'item':'itens'}</span>`;
-    if(v===T.fb)return `<div class="crow"><span class="nm">${esc(v)}</span>${info}<span class="meta">padrão, não pode ser alterado</span></div>`;
-    if(edit&&edit.k===k&&edit.v===v)return `<div class="crow"><input id="ed" value="${esc(v)}" autocomplete="off" aria-label="Novo nome"><button class="pri" data-save="1">Salvar</button><button data-cancel="1">Cancelar</button></div>`;
-    const p=pend&&pend.k===k&&pend.v===v;
-    return `<div class="crow"><span class="nm">${esc(v)}</span>${info}${p&&n?`<span class="meta">${n===1?'1 item vai':n+' itens vão'} para ${T.fb}</span>`:''}<button data-edit="${k}" data-v="${esc(v)}">Editar</button><button class="dng" data-del="${k}" data-v="${esc(v)}">${p?'Confirmar exclusão':'Excluir'}</button></div>`;
-  }).join('')}</section>`).join('');
-}
-function addCad(k){
-  const T=TIPOS[k],inp=$('n-'+k),v=inp.value.trim();
-  if(!v){inp.focus();return}
-  if(S[k].some(x=>igual(x,v))){msgCad('Já existe um item com esse nome.');return}
-  const a=S[k];
-  if(k==='cats'&&a[a.length-1]===T.fb)a.splice(a.length-1,0,v);else a.push(v);
-  save();renderCad();msgCad('Adicionado: '+v+'.');$('n-'+k).focus();
-}
-function saveEdit(){
-  const T=TIPOS[edit.k],novo=$('ed').value.trim(),velho=edit.v;
-  if(!novo){msgCad('Digite um nome.');return}
-  if(S[edit.k].some(x=>x!==velho&&igual(x,novo))){msgCad('Já existe um item com esse nome.');return}
-  S[edit.k]=S[edit.k].map(x=>x===velho?novo:x);
-  S.itens.forEach(i=>{if(i[T.campo]===velho)i[T.campo]=novo});
-  edit=null;save();renderCad();msgCad('Nome atualizado.');
-}
-$('cadBody').addEventListener('click',e=>{
-  const d=e.target.dataset;if(!d)return;
-  if(d.add)addCad(d.add);
-  else if(d.edit){edit={k:d.edit,v:d.v};pend=null;msgCad('');renderCad();const x=$('ed');if(x){x.focus();x.select()}}
-  else if(d.cancel){edit=null;renderCad()}
-  else if(d.save)saveEdit();
-  else if(d.del){
-    const T=TIPOS[d.del],n=S.itens.filter(i=>i[T.campo]===d.v).length;
-    if(n&&!(pend&&pend.k===d.del&&pend.v===d.v)){pend={k:d.del,v:d.v};edit=null;msgCad('');renderCad();return}
-    S[d.del]=S[d.del].filter(x=>x!==d.v);
-    S.itens.forEach(i=>{if(i[T.campo]===d.v)i[T.campo]=T.fb});
-    pend=null;save();renderCad();msgCad('Excluído: '+d.v+'.');
-  }
-});
-$('cadBody').addEventListener('keydown',e=>{
-  const id=e.target.id||'';
-  if(e.key==='Enter'){if(id==='ed')saveEdit();else if(id.startsWith('n-'))addCad(id.slice(2))}
-  else if(e.key==='Escape'&&id==='ed'){edit=null;renderCad()}
-});
-
-/* ---------- Troca de página (#cadastros) ---------- */
-function route(){
-  const cad=location.hash==='#cadastros';
-  $('vLista').hidden=cad;$('vCad').hidden=!cad;
-  if(cad){$('nav').hidden=true;edit=null;pend=null;msgCad('');renderCad()}else{fillSelects();render()}
-  window.scrollTo(0,0);
-}
-$('gerir').onclick=()=>{location.hash='cadastros'};
-$('voltar').onclick=()=>{location.hash='lista'};
-addEventListener('hashchange',route);
-route();
-</script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
